@@ -32,6 +32,8 @@ flowchart TB
 
 Each application is a separate Webpack build. The host's Module Federation configuration maps a remote name to that remote's `remoteEntry.js` URL. The remote exposes a public module, and the host imports that module asynchronously.
 
+The remote `exposes` entries use absolute paths derived from each remote config file (`path.resolve(__dirname, ...)`). This is intentional: Webpack otherwise resolves relative expose requests from its compiler context, which can default to the repository root when commands are started there.
+
 ## Repository structure
 
 ```text

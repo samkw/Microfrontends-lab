@@ -33,7 +33,7 @@ module.exports = {
     new ModuleFederationPlugin({
       name: "journeys",
       filename: "remoteEntry.js",
-      exposes: { "./JourneyBuilderPage": "./src/JourneyBuilderPage.tsx" },
+      exposes: { "./JourneyBuilderPage": path.resolve(__dirname, "src/JourneyBuilderPage.tsx") },
       shared: {
         react: { singleton: true, requiredVersion: rootPackage.dependencies.react },
         "react-dom": { singleton: true, requiredVersion: rootPackage.dependencies["react-dom"] },

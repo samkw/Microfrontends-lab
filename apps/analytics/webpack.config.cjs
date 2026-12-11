@@ -33,7 +33,7 @@ module.exports = {
     new ModuleFederationPlugin({
       name: "analytics",
       filename: "remoteEntry.js",
-      exposes: { "./AnalyticsPage": "./src/AnalyticsPage.tsx" },
+      exposes: { "./AnalyticsPage": path.resolve(__dirname, "src/AnalyticsPage.tsx") },
       shared: {
         react: { singleton: true, requiredVersion: rootPackage.dependencies.react },
         "react-dom": { singleton: true, requiredVersion: rootPackage.dependencies["react-dom"] },

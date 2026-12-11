@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@contracts": ["packages/contracts/src/index.ts"],
+      "analytics/AnalyticsPage": ["apps/analytics/src/AnalyticsPage.tsx"],
+      "campaigns/CampaignsPage": ["apps/campaigns/src/CampaignsPage.tsx"],
+      "journeys/JourneyBuilderPage": ["apps/journeys/src/JourneyBuilderPage.tsx"]
+    }
+  },
+  "include": ["apps/**/*.ts", "apps/**/*.tsx", "packages/**/*.ts"]
+}

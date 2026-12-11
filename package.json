@@ -1,0 +1,41 @@
+{
+  "name": "microfrontend-architecture-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A hands-on React and Webpack 5 Module Federation microfrontend lab.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n shell,analytics,campaigns,journeys -c blue,green,yellow,magenta \"npm:dev:shell\" \"npm:dev:analytics\" \"npm:dev:campaigns\" \"npm:dev:journeys\"",
+    "dev:shell": "webpack serve --config apps/shell/webpack.config.cjs --mode development",
+    "dev:analytics": "webpack serve --config apps/analytics/webpack.config.cjs --mode development",
+    "dev:campaigns": "webpack serve --config apps/campaigns/webpack.config.cjs --mode development",
+    "dev:journeys": "webpack serve --config apps/journeys/webpack.config.cjs --mode development",
+    "build": "npm run build:shell && npm run build:analytics && npm run build:campaigns && npm run build:journeys",
+    "build:shell": "webpack --config apps/shell/webpack.config.cjs --mode production",
+    "build:analytics": "webpack --config apps/analytics/webpack.config.cjs --mode production",
+    "build:campaigns": "webpack --config apps/campaigns/webpack.config.cjs --mode production",
+    "build:journeys": "webpack --config apps/journeys/webpack.config.cjs --mode production",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "node scripts/clean.cjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.4",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "concurrently": "9.1.2",
+    "html-webpack-plugin": "5.6.3",
+    "ts-loader": "9.5.2",
+    "typescript": "5.7.3",
+    "webpack": "5.97.1",
+    "webpack-cli": "6.0.1",
+    "webpack-dev-server": "5.2.0",
+    "css-loader": "7.1.2",
+    "style-loader": "4.0.0"
+  }
+}
